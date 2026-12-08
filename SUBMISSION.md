@@ -4,8 +4,8 @@ Fill this in and commit it. This is the first file we open.
 
 ## Links
 
-- **GitHub repository:** <public repo URL — add once pushed>
-- **Live application:** <deployed URL — add once deployed>
+- **GitHub repository:** <public repo URL — https://github.com/bhabuksethi23/field-service-dispatch>
+- **Live application:** <deployed URL — https://field-service-dispatch-chi.vercel.app>
 
 ## Notes for the reviewer
 
