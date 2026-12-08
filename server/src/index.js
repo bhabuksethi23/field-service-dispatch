@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 
 const authRoutes = require('./routes/auth');
+const jobRoutes = require('./routes/jobs');
 const userRoutes = require('./routes/users');
 
 const app = express();
@@ -13,6 +14,7 @@ app.use(express.json());
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use('/api/auth', authRoutes);
+app.use('/api/jobs', jobRoutes);
 app.use('/api/users', userRoutes);
 
 app.use((err, req, res, next) => {
