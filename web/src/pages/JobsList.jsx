@@ -141,7 +141,7 @@ export default function JobsList() {
 
       {selected.size > 0 && (
         <div className="bulk-bar">
-          <span>{selected.size} job(s) selected{selectedDates.size > 1 ? ' (multiple dates — server will reject mismatched ones)' : ''}</span>
+          <span>{selected.size} job(s) selected{selectedDates.size > 1 ? ' (spans multiple dates)' : ''}</span>
           <select value={bulkTech} onChange={(e) => setBulkTech(e.target.value)}>
             <option value="">Assign to…</option>
             {technicians.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
