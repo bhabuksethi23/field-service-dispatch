@@ -4,6 +4,7 @@ const cors = require('cors');
 
 const authRoutes = require('./routes/auth');
 const jobRoutes = require('./routes/jobs');
+const jobQueryRoutes = require('./routes/jobsQuery');
 const userRoutes = require('./routes/users');
 
 const app = express();
@@ -14,6 +15,9 @@ app.use(express.json());
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use('/api/auth', authRoutes);
+// jobQueryRoutes first: its literal paths (/, /export, /bulk-assign) must be
+// matched before jobRoutes' /:id would otherwise treat "export" as an id.
+app.use('/api/jobs', jobQueryRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/users', userRoutes);
 
