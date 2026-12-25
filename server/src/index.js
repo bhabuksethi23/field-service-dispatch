@@ -1,6 +1,13 @@
 require('dotenv').config();
 const express = require('express');
+require('express-async-errors');
 const cors = require('cors');
+const { query } = require('./db');
+
+app.get('/api/health/db', async (req, res) => {
+  await query('SELECT 1');
+  res.json({ ok: true });
+});
 
 const authRoutes = require('./routes/auth');
 const jobRoutes = require('./routes/jobs');
